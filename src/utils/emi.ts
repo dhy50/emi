@@ -47,7 +47,7 @@ export function validateEmiInputs(inputs: EmiInputs): ValidationErrors {
   } else if (amount <= 0) {
     errors.amount = 'Loan amount must be greater than 0.';
   } else if (amount > MAX_LOAN_AMOUNT) {
-    errors.amount = `Loan amount cannot exceed ${MAX_LOAN_AMOUNT.toLocaleString('en-US')}.`;
+    errors.amount = `Loan amount cannot exceed ${MAX_LOAN_AMOUNT.toLocaleString('en-IN')}.`;
   }
 
   const rate = parseFiniteNumber(inputs.rate);
@@ -113,7 +113,7 @@ export function calculateEmi(inputs: EmiInputs): EmiResult | null {
 }
 
 /** Formats a numeric amount as localized currency, falling back safely if locale or currency is invalid. */
-export function formatCurrency(value: number, currency = 'USD', locale = 'en-US'): string {
+export function formatCurrency(value: number, currency = 'INR', locale = 'en-IN'): string {
   try {
     return new Intl.NumberFormat(locale, {
       style: 'currency',
@@ -127,7 +127,7 @@ export function formatCurrency(value: number, currency = 'USD', locale = 'en-US'
 }
 
 /** Extracts the narrow currency symbol for input prefixes. */
-export function getCurrencySymbol(currency = 'USD', locale = 'en-US'): string {
+export function getCurrencySymbol(currency = 'INR', locale = 'en-IN'): string {
   try {
     const parts = new Intl.NumberFormat(locale, {
       style: 'currency',

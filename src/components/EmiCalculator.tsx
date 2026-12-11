@@ -27,8 +27,8 @@ export function EmiCalculator({
   defaultRate = '8.5',
   defaultTenure = '20',
   defaultTenureUnit = 'years',
-  currency = 'USD',
-  locale = 'en-US',
+  currency = 'INR',
+  locale = 'en-IN',
   onResultChange,
 }: EmiCalculatorProps) {
   const [amount, setAmount] = useState(defaultAmount);

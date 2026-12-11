@@ -33,8 +33,8 @@ npm run build
   rate="8.5"
   tenure="20"
   tenure-unit="years"
-  currency="USD"
-  locale="en-US"
+  currency="INR"
+  locale="en-IN"
 ></loan-emi-calculator>
 
 <script type="module">
@@ -62,8 +62,8 @@ export function App() {
       defaultRate="8.5"
       defaultTenure="20"
       defaultTenureUnit="years"
-      currency="USD"
-      locale="en-US"
+      currency="INR"
+      locale="en-IN"
     />
   );
 }

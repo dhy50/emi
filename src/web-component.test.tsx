@@ -12,8 +12,8 @@ describe('EmiCalculator React component', () => {
   it('renders default outputs and updates when inputs change', () => {
     render(<EmiCalculator />);
 
-    expect(screen.getByTestId('monthly-emi').textContent).toBe('$4,339.12');
-    expect(screen.getByTestId('total-interest').textContent).toBe('$541,387.88');
+    expect(screen.getByTestId('monthly-emi').textContent).toBe('₹4,339.12');
+    expect(screen.getByTestId('total-interest').textContent).toBe('₹5,41,387.88');
 
     const amountInput = screen.getByLabelText('Loan Amount');
     fireEvent.change(amountInput, { target: { value: '12000' } });
@@ -25,8 +25,8 @@ describe('EmiCalculator React component', () => {
       target: { value: '12' },
     });
 
-    expect(screen.getByTestId('monthly-emi').textContent).toBe('$1,000.00');
-    expect(screen.getByTestId('total-interest').textContent).toBe('$0.00');
+    expect(screen.getByTestId('monthly-emi').textContent).toBe('₹1,000.00');
+    expect(screen.getByTestId('total-interest').textContent).toBe('₹0.00');
   });
 
   it('displays validation messages and clears outputs on invalid input', () => {
@@ -66,13 +66,13 @@ describe('<loan-emi-calculator> Web Component', () => {
       const shadowEmi = element.shadowRoot?.querySelector(
         '[data-testid="monthly-emi"]'
       );
-      expect(shadowEmi?.textContent).toBe('$8,791.59');
+      expect(shadowEmi?.textContent).toBe('₹8,791.59');
     });
 
     const shadowInterest = element.shadowRoot?.querySelector(
       '[data-testid="total-interest"]'
     );
-    expect(shadowInterest?.textContent).toBe('$5,499.06');
+    expect(shadowInterest?.textContent).toBe('₹5,499.06');
     expect(events.length).toBeGreaterThan(0);
 
     act(() => {
@@ -83,7 +83,7 @@ describe('<loan-emi-calculator> Web Component', () => {
       const shadowEmi = element.shadowRoot?.querySelector(
         '[data-testid="monthly-emi"]'
       );
-      expect(shadowEmi?.textContent).toBe('$17,583.18');
+      expect(shadowEmi?.textContent).toBe('₹17,583.18');
     });
 
     act(() => {

@@ -97,8 +97,9 @@ describe('calculateEmi', () => {
 });
 
 describe('formatCurrency', () => {
-  it('formats USD amounts with two decimals and falls back on invalid currency', () => {
+  it('formats INR amounts by default with Indian numbering and falls back on invalid currency', () => {
+    expect(formatCurrency(541387.88)).toBe('₹5,41,387.88');
     expect(formatCurrency(4339.12, 'USD', 'en-US')).toBe('$4,339.12');
-    expect(formatCurrency(100, 'INVALID_CODE', 'en-US')).toBe('INVALID_CODE 100.00');
+    expect(formatCurrency(100, 'INVALID_CODE', 'en-IN')).toBe('INVALID_CODE 100.00');
   });
 });
