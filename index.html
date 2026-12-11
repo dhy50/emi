@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan EMI Calculator Web Component</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #f1f5f9;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      .demo-shell {
+        width: 100%;
+        max-width: 480px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="demo-shell">
+      <loan-emi-calculator
+        amount="500000"
+        rate="8.5"
+        tenure="20"
+        tenure-unit="years"
+        currency="USD"
+        locale="en-US"
+      ></loan-emi-calculator>
+    </main>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
