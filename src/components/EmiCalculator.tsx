@@ -23,9 +23,9 @@ export interface EmiCalculatorProps {
 }
 
 export function EmiCalculator({
-  defaultAmount = '500000',
-  defaultRate = '8.5',
-  defaultTenure = '20',
+  defaultAmount = '',
+  defaultRate = '',
+  defaultTenure = '',
   defaultTenureUnit = 'years',
   currency = 'INR',
   locale = 'en-IN',
@@ -35,17 +35,25 @@ export function EmiCalculator({
   const [rate, setRate] = useState(defaultRate);
   const [tenure, setTenure] = useState(defaultTenure);
   const [tenureUnit, setTenureUnit] = useState<TenureUnit>(defaultTenureUnit);
+  const [touched, setTouched] = useState({
+    amount: false,
+    rate: false,
+    tenure: false,
+  });
 
   useEffect(() => {
     setAmount(defaultAmount);
+    setTouched((prev) => ({ ...prev, amount: false }));
   }, [defaultAmount]);
 
   useEffect(() => {
     setRate(defaultRate);
+    setTouched((prev) => ({ ...prev, rate: false }));
   }, [defaultRate]);
 
   useEffect(() => {
     setTenure(defaultTenure);
+    setTouched((prev) => ({ ...prev, tenure: false }));
   }, [defaultTenure]);
 
   useEffect(() => {
@@ -66,6 +74,17 @@ export function EmiCalculator({
   );
 
   const errors = useMemo(() => validateEmiInputs(inputs), [inputs]);
+  const visibleErrors = useMemo(
+    () => ({
+      amount: touched.amount || amount !== '' ? errors.amount : undefined,
+      rate: touched.rate || rate !== '' ? errors.rate : undefined,
+      tenure: touched.tenure || tenure !== '' ? errors.tenure : undefined,
+    }),
+    [errors, touched, amount, rate, tenure]
+  );
+  const hasVisibleErrors = Boolean(
+    visibleErrors.amount || visibleErrors.rate || visibleErrors.tenure
+  );
   const result = useMemo(() => calculateEmi(inputs), [inputs]);
 
   useEffect(() => {
@@ -82,6 +101,7 @@ export function EmiCalculator({
     setRate(defaultRate);
     setTenure(defaultTenure);
     setTenureUnit(defaultTenureUnit);
+    setTouched({ amount: false, rate: false, tenure: false });
   };
 
   const handleUnitChange = (nextUnit: TenureUnit) => {
@@ -125,17 +145,21 @@ export function EmiCalculator({
               min="1"
               max={MAX_LOAN_AMOUNT}
               step="any"
-              className={`emi-input has-prefix${errors.amount ? ' has-error' : ''}`}
+              className={`emi-input has-prefix${visibleErrors.amount ? ' has-error' : ''}`}
               value={amount}
-              onChange={(event) => setAmount(event.target.value)}
-              aria-invalid={Boolean(errors.amount)}
-              aria-describedby={errors.amount ? amountErrorId : undefined}
-              placeholder="e.g. 500000"
+              onChange={(event) => {
+                setAmount(event.target.value);
+                setTouched((prev) => ({ ...prev, amount: true }));
+              }}
+              onBlur={() => setTouched((prev) => ({ ...prev, amount: true }))}
+              aria-invalid={Boolean(visibleErrors.amount)}
+              aria-describedby={visibleErrors.amount ? amountErrorId : undefined}
+              placeholder="0"
             />
           </div>
-          {errors.amount && (
+          {visibleErrors.amount && (
             <p id={amountErrorId} className="emi-error" role="alert">
-              {errors.amount}
+              {visibleErrors.amount}
             </p>
           )}
         </div>
@@ -152,20 +176,24 @@ export function EmiCalculator({
               min="0"
               max={MAX_INTEREST_RATE}
               step="0.01"
-              className={`emi-input has-suffix${errors.rate ? ' has-error' : ''}`}
+              className={`emi-input has-suffix${visibleErrors.rate ? ' has-error' : ''}`}
               value={rate}
-              onChange={(event) => setRate(event.target.value)}
-              aria-invalid={Boolean(errors.rate)}
-              aria-describedby={errors.rate ? rateErrorId : undefined}
-              placeholder="e.g. 8.5"
+              onChange={(event) => {
+                setRate(event.target.value);
+                setTouched((prev) => ({ ...prev, rate: true }));
+              }}
+              onBlur={() => setTouched((prev) => ({ ...prev, rate: true }))}
+              aria-invalid={Boolean(visibleErrors.rate)}
+              aria-describedby={visibleErrors.rate ? rateErrorId : undefined}
+              placeholder="0"
             />
             <span className="emi-affix emi-affix-suffix" aria-hidden="true">
               % p.a.
             </span>
           </div>
-          {errors.rate && (
+          {visibleErrors.rate && (
             <p id={rateErrorId} className="emi-error" role="alert">
-              {errors.rate}
+              {visibleErrors.rate}
             </p>
           )}
         </div>
@@ -202,20 +230,24 @@ export function EmiCalculator({
               min="1"
               max={tenureUnit === 'years' ? MAX_TENURE_YEARS : MAX_TENURE_MONTHS}
               step="1"
-              className={`emi-input has-suffix${errors.tenure ? ' has-error' : ''}`}
+              className={`emi-input has-suffix${visibleErrors.tenure ? ' has-error' : ''}`}
               value={tenure}
-              onChange={(event) => setTenure(event.target.value)}
-              aria-invalid={Boolean(errors.tenure)}
-              aria-describedby={errors.tenure ? tenureErrorId : undefined}
-              placeholder={tenureUnit === 'years' ? 'e.g. 20' : 'e.g. 240'}
+              onChange={(event) => {
+                setTenure(event.target.value);
+                setTouched((prev) => ({ ...prev, tenure: true }));
+              }}
+              onBlur={() => setTouched((prev) => ({ ...prev, tenure: true }))}
+              aria-invalid={Boolean(visibleErrors.tenure)}
+              aria-describedby={visibleErrors.tenure ? tenureErrorId : undefined}
+              placeholder="0"
             />
             <span className="emi-affix emi-affix-suffix" aria-hidden="true">
               {tenureUnit}
             </span>
           </div>
-          {errors.tenure && (
+          {visibleErrors.tenure && (
             <p id={tenureErrorId} className="emi-error" role="alert">
-              {errors.tenure}
+              {visibleErrors.tenure}
             </p>
           )}
         </div>
@@ -225,7 +257,11 @@ export function EmiCalculator({
         <div className="emi-primary-output">
           <span className="emi-output-label">Monthly EMI</span>
           <span className="emi-primary-value" data-testid="monthly-emi">
-            {result ? formatCurrency(result.monthlyEmi, currency, locale) : '—'}
+            {result
+              ? formatCurrency(result.monthlyEmi, currency, locale)
+              : hasVisibleErrors
+                ? '—'
+                : formatCurrency(0, currency, locale)}
           </span>
         </div>
 
@@ -233,13 +269,21 @@ export function EmiCalculator({
           <div className="emi-stat">
             <span className="emi-output-label">Total Interest</span>
             <span className="emi-stat-value" data-testid="total-interest">
-              {result ? formatCurrency(result.totalInterest, currency, locale) : '—'}
+              {result
+                ? formatCurrency(result.totalInterest, currency, locale)
+                : hasVisibleErrors
+                  ? '—'
+                  : formatCurrency(0, currency, locale)}
             </span>
           </div>
           <div className="emi-stat">
             <span className="emi-output-label">Total Payment</span>
             <span className="emi-stat-value" data-testid="total-payment">
-              {result ? formatCurrency(result.totalPayment, currency, locale) : '—'}
+              {result
+                ? formatCurrency(result.totalPayment, currency, locale)
+                : hasVisibleErrors
+                  ? '—'
+                  : formatCurrency(0, currency, locale)}
             </span>
           </div>
         </div>
@@ -269,7 +313,9 @@ export function EmiCalculator({
           </div>
         ) : (
           <p className="emi-invalid-note">
-            Fix the highlighted input fields above to calculate your EMI.
+            {hasVisibleErrors
+              ? 'Fix the highlighted input fields above to calculate your EMI.'
+              : 'Enter loan amount, interest rate, and tenure above to calculate your EMI.'}
           </p>
         )}
       </div>

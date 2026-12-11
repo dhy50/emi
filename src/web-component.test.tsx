@@ -9,21 +9,29 @@ afterEach(() => {
 });
 
 describe('EmiCalculator React component', () => {
-  it('renders default outputs and updates when inputs change', () => {
+  it('starts at zero until the user enters loan inputs and calculates EMI', () => {
     render(<EmiCalculator />);
+
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByTestId('monthly-emi').textContent).toBe('₹0.00');
+    expect(screen.getByTestId('total-interest').textContent).toBe('₹0.00');
+    expect(screen.getByTestId('total-payment').textContent).toBe('₹0.00');
+
+    const amountInput = screen.getByLabelText('Loan Amount');
+    const rateInput = screen.getByLabelText('Annual Interest Rate');
+    const tenureInput = screen.getByLabelText('Loan Tenure');
+
+    fireEvent.change(amountInput, { target: { value: '500000' } });
+    fireEvent.change(rateInput, { target: { value: '8.5' } });
+    fireEvent.change(tenureInput, { target: { value: '20' } });
 
     expect(screen.getByTestId('monthly-emi').textContent).toBe('₹4,339.12');
     expect(screen.getByTestId('total-interest').textContent).toBe('₹5,41,387.88');
 
-    const amountInput = screen.getByLabelText('Loan Amount');
     fireEvent.change(amountInput, { target: { value: '12000' } });
-    fireEvent.change(screen.getByLabelText('Annual Interest Rate'), {
-      target: { value: '0' },
-    });
+    fireEvent.change(rateInput, { target: { value: '0' } });
     fireEvent.click(screen.getByRole('button', { name: 'Months' }));
-    fireEvent.change(screen.getByLabelText('Loan Tenure'), {
-      target: { value: '12' },
-    });
+    fireEvent.change(tenureInput, { target: { value: '12' } });
 
     expect(screen.getByTestId('monthly-emi').textContent).toBe('₹1,000.00');
     expect(screen.getByTestId('total-interest').textContent).toBe('₹0.00');

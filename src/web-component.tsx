@@ -62,9 +62,9 @@ export class LoanEmiCalculatorElement extends HTMLElement {
 
     this.root.render(
       <EmiCalculator
-        defaultAmount={this.getAttribute('amount') ?? '500000'}
-        defaultRate={this.getAttribute('rate') ?? '8.5'}
-        defaultTenure={this.getAttribute('tenure') ?? '20'}
+        defaultAmount={this.getAttribute('amount') ?? ''}
+        defaultRate={this.getAttribute('rate') ?? ''}
+        defaultTenure={this.getAttribute('tenure') ?? ''}
         defaultTenureUnit={defaultTenureUnit}
         currency={this.getAttribute('currency') ?? 'INR'}
         locale={this.getAttribute('locale') ?? 'en-IN'}
